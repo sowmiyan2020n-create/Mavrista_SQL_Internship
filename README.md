@@ -2,54 +2,53 @@
 
 SQL tasks completed as part of the SQL internship at Mavrista Technologies.
 
-## Task 4: Hospital Appointment & Billing System
+**Tools:** Microsoft SQL Server 2014, SQL Server Management Studio (SSMS)
 
-### Problem
-A hospital needs to manage appointments, treatments and billing with strict data integrity. A doctor must not be double-booked, and bills must not go missing.
+| Task | Project | File |
+|---|---|---|
+| 1 | Bookstore Catalog Database | `task1_bookstore.sql` |
+| 2 | E-Commerce Order Management Database | `task2_ecommerce.sql` |
+| 4 | Hospital Appointment & Billing System | `task4_hospital.sql` |
 
-### Tools Used
-- Microsoft SQL Server 2014
-- SQL Server Management Studio (SSMS)
+## Task 1: Bookstore Catalog Database
+**Problem:** spreadsheet tracking led to duplicate entries and pricing errors.
 
-### Database Tables
-| Table | Purpose |
+- Tables: authors, categories, books
+- Primary keys, foreign keys, UNIQUE, CHECK and DEFAULT constraints
+- 52 sample books
+- CREATE, ALTER, DROP, INSERT, UPDATE and DELETE
+- SELECT queries with filtering, sorting and LIKE search
+
+**Output:** 51 books remain after one delete.
+
+## Task 2: E-Commerce Order Management Database
+**Problem:** customers, products and orders were not linked.
+
+- Tables: customers, products, orders, order_items
+- Many-to-many relationship between orders and products through order_items
+- Foreign keys, NOT NULL, CHECK and UNIQUE email
+- INNER JOIN and LEFT JOIN for order history and product sales
+- GROUP BY, HAVING, SUM, COUNT and AVG
+
+**Output:**
+
+| Measure | Result |
 |---|---|
-| patients | Patient name, phone and date of birth |
-| doctors | Doctor name and specialization |
-| appointments | Patient, doctor, time slot and status |
-| treatments | Treatment details and cost for each appointment |
-| bills | Total amount and paid amount for each patient |
+| Total revenue | 13623.00 |
+| Top customer | Arun Kumar (4591.00) |
+| Best-selling product | USB Cable (11 units) |
+| Average order value | 1702.88 |
 
-### Features
-- **Constraints:** primary keys, foreign keys, NOT NULL, UNIQUE, CHECK and DEFAULT
-- **Trigger** `trg_no_overlap`: blocks overlapping appointments for the same doctor
-- **View** `doctor_schedule_view`: daily appointments per doctor
-- **View** `patient_billing_summary`: billed, paid and outstanding amounts
-- **Procedure** `book_appointment`: validates the details and books a slot
-- **Procedure** `generate_bill`: creates a bill from completed, unbilled treatments
-- **Transactions:** COMMIT and ROLLBACK with TRY...CATCH
+## Task 4: Hospital Appointment & Billing System
+**Problem:** a doctor must not be double-booked, and bills must not go missing.
 
-### How to Run
-1. Open `task4_hospital.sql` in SSMS.
-2. Connect to your SQL Server.
-3. Press **F5**. The script creates `HospitalDB`, its objects and sample data.
+- Tables: patients, doctors, appointments, treatments, bills
+- Trigger to block overlapping appointments
+- Views: doctor_schedule_view, patient_billing_summary
+- Procedures: book_appointment, generate_bill
+- Constraints and transactions (COMMIT / ROLLBACK)
 
-Note: running the script again drops and recreates these tables.
+**Output:** the `expected_error` message is intentional. It shows that double booking is blocked.
 
-### Sample Output
-**Overlap test**
-
-`Doctor already has an appointment in this time slot.`
-
-This error is intentional. It shows that double booking is blocked.
-
-**Billing summary**
-
-| Patient | Billed | Paid | Outstanding |
-|---|---|---|---|
-| Arun Kumar | 750.00 | 500.00 | 250.00 |
-| Priya Devi | 0.00 | 0.00 | 0.00 |
-| Karthik Raja | 600.00 | 0.00 | 600.00 |
-
-### What I Learned
-Views, stored procedures, triggers, transactions and data integrity constraints.
+## How to Run
+Open a task file in SSMS and press **F5**. Each script creates its own database and sample data.
